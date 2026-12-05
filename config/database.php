@@ -29,11 +29,11 @@ class Database
         $local = is_file($localFile) ? require $localFile : [];
         if (!is_array($local)) throw new RuntimeException('Configuración local de base de datos inválida.');
         return [
-            'host' => getenv('DB_HOST') !== false ? getenv('DB_HOST') : ($local['host'] ?? '192.168.11.38'),
-            'port' => getenv('DB_PORT') !== false ? getenv('DB_PORT') : ($local['port'] ?? '1433'),
-            'database' => getenv('DB_NAME') !== false ? getenv('DB_NAME') : ($local['database'] ?? 'BD_HOSPITAL_V3'),
-            'username' => getenv('DB_USER') !== false ? getenv('DB_USER') : ($local['username'] ?? 'eduardo_dev'),
-            'password' => getenv('DB_PASS') !== false ? getenv('DB_PASS') : ($local['password'] ?? '123456789'),
+            'host' => getenv('DB_HOST') !== false ? getenv('DB_HOST') : ($local['host'] ?? ''),
+            'port' => getenv('DB_PORT') !== false ? getenv('DB_PORT') : ($local['port'] ?? ''),
+            'database' => getenv('DB_NAME') !== false ? getenv('DB_NAME') : ($local['database'] ?? ''),
+            'username' => getenv('DB_USER') !== false ? getenv('DB_USER') : ($local['username'] ?? ''),
+            'password' => getenv('DB_PASS') !== false ? getenv('DB_PASS') : ($local['password'] ?? ''),
             'charset' => 'UTF-8',
             'encrypt' => filter_var(getenv('DB_ENCRYPT') ?: 'false', FILTER_VALIDATE_BOOLEAN),
             'trust_server_certificate' => filter_var(getenv('DB_TRUST_SERVER_CERTIFICATE') === false ? 'true' : getenv('DB_TRUST_SERVER_CERTIFICATE'), FILTER_VALIDATE_BOOLEAN),
